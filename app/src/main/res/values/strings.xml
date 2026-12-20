@@ -409,6 +409,8 @@
   <string name="ui_update_go_download">Download</string>
   <string name="ui_update_badge_new_version">New version v%1$s available</string>
   <string name="about_update_dismiss_version">Ignore version</string>
+  <string name="about_update_later">Later</string>
+  <string name="about_update_ignore_version">Ignore this version</string>
   <string name="conversation_settings_update_attention">Settings, update available</string>
   <string name="ui_click_to_reinstall_dc60de">Click to reinstall</string>
   <string name="ui_environmental_status_5b32a1">Environment status</string>

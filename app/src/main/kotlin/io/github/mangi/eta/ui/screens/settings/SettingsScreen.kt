@@ -131,6 +131,7 @@ import io.github.mangi.eta.data.repository.RuntimeConfigRepository
 import io.github.mangi.eta.data.update.AppLatestRelease
 import io.github.mangi.eta.data.update.AppUpdateChecker
 import io.github.mangi.eta.data.update.AppUpdateManager
+import io.github.mangi.eta.ui.components.AppUpdateDialog
 import io.github.mangi.eta.data.update.EtaFlatLinks
 import io.github.mangi.eta.data.update.ManualUpdateCheckResult
 import io.github.mangi.eta.ui.state.EnhancementSettingsHistory
@@ -593,83 +594,18 @@ private fun SettingsPageContent(
     val updateOverlay: @Composable () -> Unit = {
         val overlayBackdrop = currentGlassOverlayBackdrop()
         val activeUpdate = availableUpdate ?: retainedUpdate
-        GlassDialog(
+        AppUpdateDialog(
             show = availableUpdate != null,
+            release = activeUpdate,
+            currentVersionName = appVersionName,
+            isStartupPrompt = false,
             backdrop = overlayBackdrop,
-            title = stringResource(R.string.ui_update_available_title),
-            summary = activeUpdate?.let { update ->
-                val baseMsg = stringResource(R.string.ui_update_available_message, update.version, appVersionName)
-                if (update.changelog.isNotBlank()) "$baseMsg\n\n${update.changelog}" else baseMsg
-            },
-            onDismissRequest = { availableUpdate = null },
+            onDismiss = { availableUpdate = null },
             onDismissFinished = { if (availableUpdate == null) retainedUpdate = null },
-        ) {
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                TextButton(
-                    text = stringResource(R.string.about_update_quark),
-                    onClick = {
-                        val target = activeUpdate ?: return@TextButton
-                        availableUpdate = null
-                        if (target.quarkPasscode.isNotBlank()) {
-                            copyToClipboard(
-                                "Quark Passcode",
-                                target.quarkPasscode,
-                                context.getString(R.string.about_update_passcode_copied, target.quarkPasscode),
-                            )
-                        }
-                        openUrl(target.quarkUrl)
-                    },
-                    colors = ButtonDefaults.textButtonColorsPrimary(),
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                val baiduCode = activeUpdate?.baiduPasscode?.takeIf { it.isNotBlank() }
-                TextButton(
-                    text = if (baiduCode != null) {
-                        stringResource(R.string.about_update_baidu_passcode, baiduCode)
-                    } else {
-                        stringResource(R.string.about_update_baidu)
-                    },
-                    onClick = {
-                        val target = activeUpdate ?: return@TextButton
-                        availableUpdate = null
-                        if (target.baiduPasscode.isNotBlank()) {
-                            copyToClipboard(
-                                "Baidu Passcode",
-                                target.baiduPasscode,
-                                context.getString(R.string.about_update_passcode_copied, target.baiduPasscode),
-                            )
-                        }
-                        openUrl(target.baiduUrl)
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    TextButton(
-                        text = stringResource(R.string.about_update_github_fallback),
-                        onClick = {
-                            val target = activeUpdate ?: return@TextButton
-                            availableUpdate = null
-                            openUrl(target.url)
-                        },
-                        modifier = Modifier.weight(1f),
-                    )
-                    TextButton(
-                        text = stringResource(R.string.about_update_dismiss_version),
-                        onClick = {
-                            activeUpdate?.let(AppUpdateManager::dismissUpdate)
-                            availableUpdate = null
-                        },
-                        modifier = Modifier.weight(1f),
-                    )
-                }
-            }
-        }
+            onIgnoreVersion = AppUpdateManager::dismissUpdate,
+            onOpenUrl = openUrl,
+            onCopyPasscode = copyToClipboard,
+        )
 
         GlassDialog(
             show = showFeedbackDialog,

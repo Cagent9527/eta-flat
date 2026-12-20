@@ -392,6 +392,8 @@
   <string name="ui_update_go_download">前往下載</string>
   <string name="ui_update_badge_new_version">發現新版本 v%1$s</string>
   <string name="about_update_dismiss_version">暫不提醒</string>
+  <string name="about_update_later">稍後再說</string>
+  <string name="about_update_ignore_version">忽略此版本</string>
   <string name="conversation_settings_update_attention">設定（有新版本可用）</string>
   <string name="ui_click_to_reinstall_dc60de">點選重新安裝</string>
   <string name="ui_environmental_status_5b32a1">環境狀態</string>

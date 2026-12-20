@@ -183,7 +183,7 @@ internal class AgentLoopGuard(
                     multiSelect = false,
                     options = listOf(
                         UserQuestionOption(
-                            label = "继续执行（再给 10 轮）",
+                            label = "继续执行（新一轮最多 ${config.hardStopRound} 轮）",
                             description = "沿用当前进度与上下文继续排查处理",
                             recommended = true,
                         ),
